@@ -9,3 +9,12 @@
 9.What are dependencies?
 10.What is the use of -g in npm install?
 11.What is the difference between the caret (^) and the tilde (~) in version numbers?
+
+
+-initialize git
+-.gitignore
+- create a remote repo on github
+- push all code to remote origin
+- play with routes and route extensions ex./hello,/,hello/2,/xyz
+- Order of the routes matter a lot
+ 
