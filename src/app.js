@@ -1,27 +1,25 @@
 const express=require('express');
 
 const app=express();
-// app.use("/user",(req,res)=>{
-//     res.send("sdjfhdjsfgdhj");
-// })
-//this will only handle GET call to /user
-app.get("/user/:userId",(req,res)=>{
-    console.log(req.params);
-    res.send({firstname:"shwetha",lastname:"gowda"});
-})
-// app.post("/user",(req,res)=>{
-//     res.send("data saved successfully");
-// })
-// app.delete("/user",(req,res)=>{
-//     res.send("data deleted successfully");
-// })
-// app.put("/user",(req,res)=>{
-//     res.send("data updated successfully");
-// })
-// // this will match all the http method API calls to /test
-// app.use("/test",(req,res)=>{
-//     res.send("hello world from test");
-// })
+// app.use("route",rH,[rH2,rH3,rH4]);
+app.get("/user",[(req,res,next)=>{
+    //route handler
+    console.log("handling the route user");
+     next();
+},(req,res,next)=>{
+    console.log("handling the second middleware for user route");
+    //  res.send("2nd response successfully");
+     next();
+},(req,res,next)=>{
+    console.log("handling the third middleware for user route");
+    //  res.send("3nd response successfully");
+     next();
+},(req,res,next)=>{
+    console.log("handling the fourth middleware for user route");
+     res.send("4th response successfully");
+     next();
+}])
+
 
 
 app.listen(7777,()=>{
