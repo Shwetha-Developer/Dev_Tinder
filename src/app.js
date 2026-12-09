@@ -1,26 +1,22 @@
 const express=require('express');
 
 const app=express();
-// app.use("route",rH,[rH2,rH3,rH4]);
-app.get("/user",[(req,res,next)=>{
-    //route handler
-    console.log("handling the route user");
-     next();
-},(req,res,next)=>{
-    console.log("handling the second middleware for user route");
-    //  res.send("2nd response successfully");
-     next();
-},(req,res,next)=>{
-    console.log("handling the third middleware for user route");
-    //  res.send("3nd response successfully");
-     next();
-},(req,res,next)=>{
-    console.log("handling the fourth middleware for user route");
-     res.send("4th response successfully");
-     next();
-}])
+const { adminAuth,userAuth } = require('./middleware/auth');
 
+// Apply admin authentication middleware to all /admin routes/
+app.use("/admin", adminAuth);
+app.use("/user", userAuth);
 
+app.get("/user/getAllData",(req,res,next)=>{
+   res.send("All user data")
+})
+app.get("/admin/getAllData",(req,res,next)=>{
+   res.send("All user data")
+   
+})
+app.get("/admin/deleteData",(req,res,next)=>{
+   res.send("User data deleted")
+})
 
 app.listen(7777,()=>{
     console.log("server connected successfully on port number is 7777...")

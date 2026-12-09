@@ -23,4 +23,14 @@
 - Use of regex ion routes /a/, /.*fly$/
 - Reading the query params in the routes
 - Reading the dynamic routes
+
+
+- Multiple Route Handlers-Play  with the code
+- next();
+- next function and errors along with res.send()
+- app.use("/user",rH,[rH2,rH3,rH4,rH5]);
+- what is a middleware?Why do we need it?
+- how express js basically handles request behind the scenes
+- diffrence between app.use and app.all
+- write a dummy auth middleware for all user routes,except /user/login
  
