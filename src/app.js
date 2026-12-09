@@ -1,23 +1,20 @@
 const express=require('express');
 
 const app=express();
-const { adminAuth,userAuth } = require('./middleware/auth');
 
-// Apply admin authentication middleware to all /admin routes/
-app.use("/admin", adminAuth);
-app.use("/user", userAuth);
-
-app.get("/user/getAllData",(req,res,next)=>{
-   res.send("All user data")
+app.get("/user",(req,res)=>{
+    // try{
+throw new Error("User route error");
+    res.send("This will not be reached due to the error");
+//     }catch(err){
+// res.status(500).send("some error contact support team");
+//     }
+    
 })
-app.get("/admin/getAllData",(req,res,next)=>{
-   res.send("All user data")
-   
-})
-app.get("/admin/deleteData",(req,res,next)=>{
-   res.send("User data deleted")
-})
-
+app.use("/",(err,req,res,next)=>{
+    console.error(err.stack);
+    res.status(500).send("Something went wrong!");
+});
 app.listen(7777,()=>{
     console.log("server connected successfully on port number is 7777...")
 })

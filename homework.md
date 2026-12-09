@@ -33,4 +33,5 @@
 - how express js basically handles request behind the scenes
 - diffrence between app.use and app.all
 - write a dummy auth middleware for all user routes,except /user/login
+- error handling using app.use("/",(err,req,res,next){});
  
