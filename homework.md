@@ -17,4 +17,10 @@
 - push all code to remote origin
 - play with routes and route extensions ex./hello,/,hello/2,/xyz
 - Order of the routes matter a lot
+- Install Postman app and make a workplace/collection > test API call
+- Write logic to handle GET,POST,PATCH,DELETE API Calls and test them on Postman
+- Explore routing and use of ?,+,(),* in the routes
+- Use of regex ion routes /a/, /.*fly$/
+- Reading the query params in the routes
+- Reading the dynamic routes
  
