@@ -35,3 +35,11 @@
 - write a dummy auth middleware for all user routes,except /user/login
 - error handling using app.use("/",(err,req,res,next){});
  
+
+ - create a free cluster on MangoDB official website (Mongo Atlas)
+ - Install mongoose libray
+ - connect your application to the database "Connection-url"/devTinder
+ - call the connectDB function and connect to databse before starting application 7777
+ - create user schema and user model
+ - create post /signup API to add data to database
+ - push some documents using API calls from postman

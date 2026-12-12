@@ -1,21 +1,36 @@
 const express=require('express');
 
 const app=express();
+const {User}=require("./models/user");
+const { connectDB } = require("./config/database");
+ //create api
+ app.post("/signup",async(req,res)=>{
+    try{
+        const userObject={
+            firstName:"ramu",
+            lastName:"kumar",
+            email:"ramu@example.com",
+            password:"password823",
+            age:25,
+            gender:"male",
+        }
+        //create a new user instance with the userObject
+        const user=new User(userObject);
+        const savedUser=await user.save();
+        res.status(201).send("User created successfully");
+    }
+    catch(err){
+        res.status(500).send("Error creating user"+err.message);
+    }
 
-app.get("/user",(req,res)=>{
-    // try{
-throw new Error("User route error");
-    res.send("This will not be reached due to the error");
-//     }catch(err){
-// res.status(500).send("some error contact support team");
-//     }
-    
-})
-app.use("/",(err,req,res,next)=>{
-    console.error(err.stack);
-    res.status(500).send("Something went wrong!");
-});
-app.listen(7777,()=>{
+ })
+connectDB().then(()=>{
+    console.log("Database connected successfully");
+    app.listen(7777,()=>{
     console.log("server connected successfully on port number is 7777...")
 })
+}).catch((err)=>{
+    console.error("Database connection failed", err);
+})
+
 
