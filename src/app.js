@@ -51,6 +51,32 @@ app.use("/userId", async (req, res) => {
     res.status(500).send("soething went wrong");
   }
 });
+
+//delete user
+app.delete("/user", async (req, res) => {
+  let id = req.body.id;
+  try {
+    await User.findByIdAndDelete(id);
+    res.send("user deleted successfully");
+  } catch (err) {
+    res.status(500).send("soething went wrong");
+  }
+});
+
+// update user
+app.patch("/user", async (req, res) => {
+  let userId = req.body.id;
+  let data = req.body;
+  try {
+    let user = await User.findByIdAndUpdate({ _id: userId }, data, {
+      returnDocument: "after",
+    });
+    console.log(user);
+    res.send("user updated successfully");
+  } catch (err) {
+    res.status(500).send("soething went wrong");
+  }
+});
 connectDB()
   .then(() => {
     console.log("Database connected successfully");

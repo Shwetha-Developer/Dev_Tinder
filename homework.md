@@ -35,6 +35,7 @@
 - write a dummy auth middleware for all user routes,except /user/login
 - error handling using app.use("/",(err,req,res,next){});
  
+//episode -06
 
  - create a free cluster on MangoDB official website (Mongo Atlas)
  - Install mongoose libray
@@ -44,6 +45,8 @@
  - create post /signup API to add data to database
  - push some documents using API calls from postman
 
+// episode -07
+
  - difference between json and js object
  - Add the express.json() middleware to your app
  - Make your signup API dynamic to receive data from the end user 
@@ -51,4 +54,9 @@
  - API- Get user by email
  - API- Feed API - GET /feed - get all the users from the database
  - API - get user by ID
- 
+ - Create a delete user API
+ - difference between Patch and put
+ - API - Update a user
+ - Explore the Mongoose Documentaion for model methods
+ - what are options model.findOneAndUpdate method, explore more about it
+ - update user with reference with email id
