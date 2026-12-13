@@ -3,19 +3,22 @@ const express=require('express');
 const app=express();
 const {User}=require("./models/user");
 const { connectDB } = require("./config/database");
+app.use(express.json());
  //create api
  app.post("/signup",async(req,res)=>{
+     console.log(req.body);
     try{
-        const userObject={
-            firstName:"ramu",
-            lastName:"kumar",
-            email:"ramu@example.com",
-            password:"password823",
-            age:25,
-            gender:"male",
-        }
-        //create a new user instance with the userObject
-        const user=new User(userObject);
+       
+        // const userObject={
+        //     firstName:"sonu",
+        //     lastName:"kumari",
+        //     email:"sonu@example.com",
+        //     password:"password823",
+        //     age:25,
+        //     gender:"female",
+        // }
+        // //create a new user instance with the userObject
+        const user=new User(req.body);
         const savedUser=await user.save();
         res.status(201).send("User created successfully");
     }

@@ -43,3 +43,7 @@
  - create user schema and user model
  - create post /signup API to add data to database
  - push some documents using API calls from postman
+
+ - difference between json and js object
+ - Add the express.json() middleware to your app
+ - Make your signup API dynamic to receive data from the end user 
