@@ -67,3 +67,5 @@
  - Create a cutsom validate function function for gender
  - Improve the DB schema- PUT all appropiate validation on each field in schema
  - Add timestamps to the userSchema
+ - API level validation on patch request and signup post api
+ - Data Sanitizing - add API validation for each feild

@@ -64,10 +64,20 @@ app.delete("/user", async (req, res) => {
 });
 
 // update user
-app.patch("/user", async (req, res) => {
-  let userId = req.body.id;
+app.patch("/user/:userId", async (req, res) => {
+  let userId = req.params.userId;
   let data = req.body;
+  
   try {
+    const ALLOWED_UPDATES=["password","age","gender","photoUrl","about","skills"];
+  const isUpdatedAllowed=Object.keys(data).every(key => ALLOWED_UPDATES.includes(key));
+  console.log(isUpdatedAllowed);
+  if(!isUpdatedAllowed){
+   res.status(400).send("update not possible");
+  }
+  if(data?.skills.length>10){
+    return res.status(400).send("Skills cannot exceed 10 items");
+  }
     let user = await User.findByIdAndUpdate({ _id: userId }, data, {
       returnDocument: "after",
       runValidators: true,
