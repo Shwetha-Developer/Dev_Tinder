@@ -1,44 +1,76 @@
-const mongoose=require('mongoose');
+const mongoose = require('mongoose');
+const validator = require('validator');
 
-const userSchema=new mongoose.Schema({
-    firstName:{
-        type:String,
-        required:true
+const userSchema = new mongoose.Schema({
+    firstName: {
+        type: String,
+        required: true,
+        trim: true,
+        minLength: 2,
+        maxLength: 50,
     },
-    lastName:{
-        type:String,
+    lastName: {
+        type: String,
+        trim: true,
     },
-    email:{
-        type:String,
-        required:true,
-        unique:true,
-        lowercase:true,
-        trim:true
+    email: {
+        type: String,
+        required: true,
+        unique: true,
+        lowercase: true,
+        trim: true,
+        validate(value) {            // ✅ single brace
+            if (!validator.isEmail(value)) {
+                throw new Error('Invalid email address: ' + value);
+            }
+        },
     },
-    password:{
-        type:String,
-        required:true
-    },age:{
-        type:Number,
-        min:18,
-    },gender:{
-        type:String,
-        validate(value){
-if(!['male','female','other'].includes(value)){
-    throw new Error('Gender must be either male, female, or other');
-}
-        }
-    },photoUrl:{
-        type:String,
-        default:"https://example.com/default-photo.jpg"
-    },about:{
-        type:String,
-        default:"This is a default about of the User!"
-    },skills:{
-        type:[String],
-    }
-},{
-    timestamps:true,
-})
-const User=mongoose.model('User',userSchema);
-module.exports={User};
+    password: {
+        type: String,
+        required: true,
+        validate(value) {
+            if (!validator.isStrongPassword(value)) {
+                throw new Error('Password is not strong enough');
+            }
+        },
+    },
+    age: {
+        type: Number,
+        min: 18,
+    },
+    gender: {
+        type: String,
+        lowercase: true,             // "Male" → "male" before validation
+        enum: {
+            values: ['male', 'female', 'other'],
+            message: '{VALUE} is not a valid gender',
+        },
+    },
+    photoUrl: {
+        type: String,
+        default: 'https://example.com/default-photo.jpg',
+        validate(value) {
+            if (!validator.isURL(value)) {
+                throw new Error('Invalid photo URL: ' + value);
+            }
+        },
+    },
+    about: {
+        type: String,
+        default: 'This is a default about of the User!',
+        maxLength: 500,
+    },
+    skills: {
+        type: [String],
+        validate(value) {
+            if (value.length > 10) {
+                throw new Error('Skills cannot be more than 10');
+            }
+        },
+    },
+}, {
+    timestamps: true,
+});
+
+const User = mongoose.model('User', userSchema);
+module.exports = { User };
