@@ -60,3 +60,10 @@
  - Explore the Mongoose Documentaion for model methods
  - what are options model.findOneAndUpdate method, explore more about it
  - update user with reference with email id
+
+ - explore schematype options fron the documention
+ - add required,unique,lowecase,min,minLength,tim
+ - Add default
+ - Create a cutsom validate function function for gender
+ - Improve the DB schema- PUT all appropiate validation on each field in schema
+ - Add timestamps to the userSchema
