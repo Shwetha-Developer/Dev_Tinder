@@ -1,19 +1,27 @@
 const express = require("express");
-
+const bcrypt = require('bcrypt');
 const app = express();
 const { User } = require("./models/user");
 const { connectDB } = require("./config/database");
+const {validateSignUpData} = require('./utils/validation');
 app.use(express.json());
 //create api
 app.post("/signup", async (req, res) => {
-  console.log(req.body);
   try {
+    validateSignUpData(req);
+    const { firstName, lastName, email, password } = req.body;
+    const hashedPassword=await bcrypt.hash(password, 10);
     //create a new user instance with the userObject
-    const user = new User(req.body);
+    const user = new User({
+      firstName,
+      lastName,
+      email,
+      password: hashedPassword,
+    });
     const savedUser = await user.save();
     res.status(201).send("User created successfully");
   } catch (err) {
-    res.status(500).send("Error creating user" + err.message);
+    res.status(500).send("Error:" + err.message);
   }
 });
 

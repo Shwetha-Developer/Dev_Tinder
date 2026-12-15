@@ -71,3 +71,8 @@
  - Data Sanitizing - add API validation for each feild
  - Install validator
  - Explore validator libray function and use Use validator function password,email,url
+ - NEVER Trust body request
+
+ -validate data in signup API
+ - Install bcrypt package
+ - Create PasswordHash using bcrypt.hash and save the user is excrupted password
