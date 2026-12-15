@@ -76,3 +76,5 @@
  -validate data in signup API
  - Install bcrypt package
  - Create PasswordHash using bcrypt.hash and save the user is excrupted password
+ - create login API
+ - compare password and througth error if email and password is invalid
