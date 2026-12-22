@@ -78,3 +78,13 @@
  - Create PasswordHash using bcrypt.hash and save the user is excrupted password
  - create login API
  - compare password and througth error if email and password is invalid
+
+ 
+ episode-10
+
+ - install cookie-parse
+ - just send a dummy cookie to user
+ - create GET /profile API and check if you get the cookie back
+ - install jsonwebtoken
+ - IN login API, after email and password validation, create a jwt token and send it to user in cookie
+ - read the cookie insde your profile API and find the logged in user

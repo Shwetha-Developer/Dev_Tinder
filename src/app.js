@@ -4,7 +4,10 @@ const app = express();
 const { User } = require("./models/user");
 const { connectDB } = require("./config/database");
 const {validateSignUpData} = require('./utils/validation');
+const cookieParser = require("cookie-parser");
+const jwt = require("jsonwebtoken");
 app.use(express.json());
+app.use(cookieParser());
 //create api
 app.post("/signup", async (req, res) => {
   try {
@@ -33,10 +36,33 @@ app.post("/login", async (req, res) => {
       return res.status(404).send("User not found");
     }
     const isPasswordValid=await bcrypt.compare(password, user.password);
-    if(!isPasswordValid){
+    if(isPasswordValid){
+      //create a JWT Token
+      const token=jwt.sign({_id:user._id}, "DEV@Tinder$790");
+      //Add the token to cookie and send the response back to the user
+      res.cookie("token", token);
+      res.send("Login successful");
+    }else{
       return res.status(401).send("Invalid password");
     }
-    res.send("Login successful");
+    
+  } catch (err) {
+    res.status(500).send("Error:" + err.message);
+  }
+});
+
+app.get("/profile", async (req, res) => {
+  try {
+    const token = req.cookies.token;
+    //validate my tokens
+    const isTokenValid = jwt.verify(token, "DEV@Tinder$790");
+    const user = await User.findById(isTokenValid._id);
+    if (!token) {
+      return res.status(401).send("Unauthorized");
+    }
+    console.log("Token:", token);
+    // Here you would typically verify the token and fetch the user profile
+    res.send(user);
   } catch (err) {
     res.status(500).send("Error:" + err.message);
   }
