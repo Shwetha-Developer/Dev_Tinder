@@ -73,7 +73,7 @@
  - Explore validator libray function and use Use validator function password,email,url
  - NEVER Trust body request
 
- -validate data in signup API
+ - validate data in signup API
  - Install bcrypt package
  - Create PasswordHash using bcrypt.hash and save the user is excrupted password
  - create login API
@@ -82,9 +82,22 @@
  
  episode-10
 
- - install cookie-parse
+ - install cookie-parser
  - just send a dummy cookie to user
  - create GET /profile API and check if you get the cookie back
  - install jsonwebtoken
  - IN login API, after email and password validation, create a jwt token and send it to user in cookie
  - read the cookie insde your profile API and find the logged in user
+ - userAuth Middleware
+ - Add the userAuth middle ware in profile API and a new sendConnectionRequest API
+ - Set the expiry of jwt token and cookies to 7 days
+ - Create userSchema method to getJWT()
+ - Create userSchema method to comparePassword(passwordInputByUser)
+
+ - Explore tinder APIs
+ - create a list of all APIs
+ - Group multiple routes under respective routes
+- read documention for express.router
+- create routes folder for managing auth,profile,request routes
+- create authRouter, profileRouter, requestRouter
+- Import these routers in app.js
