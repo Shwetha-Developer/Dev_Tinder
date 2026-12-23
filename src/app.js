@@ -36,17 +36,14 @@ app.post("/login", async (req, res) => {
     if(!user){
       return res.status(404).send("User not found");
     }
-    const isPasswordValid=await bcrypt.compare(password, user.password);
+    const isPasswordValid=await user.passwordCompare(password);
     if(isPasswordValid){
-      //create a JWT Token
-      const token=jwt.sign({_id:user._id}, "DEV@Tinder$790",{ expiresIn: "1d" });
-      //Add the token to cookie and send the response back to the user
-      res.cookie("token", token);
+      const token=user.getJwt();
+      res.cookie("token", token,{expires: new Date(Date.now() + 24 * 60 * 60 * 1000)});
       res.send("Login successful");
     }else{
       return res.status(401).send("Invalid password");
     }
-    
   } catch (err) {
     res.status(500).send("Error:" + err.message);
   }
@@ -56,6 +53,16 @@ app.get("/profile", userAuth, async (req, res) => {
   try {
     const user = req.user;
     res.send(user);
+  } catch (err) {
+    res.status(500).send("Error:" + err.message);
+  }
+});
+
+app.post("/sendRequestUser",userAuth,async (req, res) => {
+  try {
+    const user=req.user;
+    // Implement the logic to send a request from fromUserId to toUserId
+    res.send(user.firstName + " sent a request successfully");
   } catch (err) {
     res.status(500).send("Error:" + err.message);
   }
