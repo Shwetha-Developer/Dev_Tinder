@@ -11,6 +11,23 @@ const validateSignUpData=(req)=>{
         throw new Error("Password is not strong enough");
     }
 }
+const validateEditProfileData=(req)=>{
+    const allowedFields = ["firstName", "lastName", "age", "gender", "about", "skills"];
+    const isEditAllowed=Object.keys(req.body).every((field)=>allowedFields.includes(field));
+return isEditAllowed;
+}
+const validatePassword=(req)=>{
+    const { currentPassword, newPassword } = req.body;
+    if(!currentPassword || !newPassword){
+        throw new Error("Both current and new passwords are required");
+    }else if(!validator.isStrongPassword(newPassword)){
+        throw new Error("New password is not strong enough");
+    }else if(currentPassword === newPassword){
+        throw new Error("New password must be different from the current password");
+    }
+}
 module.exports = {
-    validateSignUpData
+    validateSignUpData,
+    validateEditProfileData,
+    validatePassword
 }
