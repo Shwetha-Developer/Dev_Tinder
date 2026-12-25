@@ -106,3 +106,15 @@
 - create PATCH /profile/password API=>forget password API
 - Make you validate all data in every  POST, PATCH apis
  
+  Episode-12
+- Create connection request schema
+- Send connection Request API
+- Proper validation of Data
+- Think about ALL corner cases
+- $or query $and query in mongoose 
+- schema.pre("save") function
+- Read more about indexes in MongoDB
+- Why do we need  index in DB?
+- What is the advantage and disadvantage of creating?
+- Read this article about compond indexe
+- ALWAYS THINK CORNER CASE
