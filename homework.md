@@ -118,3 +118,7 @@
 - What is the advantage and disadvantage of creating?
 - Read this article about compond indexe
 - ALWAYS THINK CORNER CASE
+
+Episode-13
+- write code with proper validations for POST /request/review/:status/:requestId
+- Thougth process

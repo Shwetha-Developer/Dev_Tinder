@@ -38,4 +38,25 @@ if(existingRequest){
   }
 });
 
+requestRouter.post("/request/review/:status/:requestId",userAuth,async(req,res)=>{
+  try{
+    const loggedInUser=req.user;
+    const {status, requestId} = req.params;
+    const isStatusValid=["accepted","rejected"];
+    if(!isStatusValid.includes(status)){
+      return res.status(400).json({ message: "Invalid status" });
+    }
+  
+    const isConnectionValid=await ConnectionRequestModel.findOne({_id:requestId, toId:loggedInUser,status:"interested"});
+    if(!isConnectionValid){
+      return res.status(400).json({ message: "Invalid connection request" });
+    }
+    isConnectionValid.status=status;
+    await isConnectionValid.save();
+    res.status(200).json({ message: "Request reviewed successfully", data: isConnectionValid });
+  } catch (err) {
+    res.status(500).send("Error:" + err.message);
+  }
+});
+
 module.exports = requestRouter;
