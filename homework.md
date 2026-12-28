@@ -124,3 +124,4 @@ Episode-13
 - Thougth process -POST vs GET
 - Read about ref and populate
 - Create GET /user/requests/received with all checks
+- Create GET user/connections
