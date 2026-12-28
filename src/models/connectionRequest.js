@@ -2,9 +2,11 @@ const mongoose=require("mongoose");
 const connectionRequestSchema=mongoose.Schema({
     fromId:{
         type:mongoose.Schema.Types.ObjectId,
+        ref:"User", // reference to the user collection
         required:true,
     },toId:{
         type:mongoose.Schema.Types.ObjectId,
+        ref:"User",
         required:true,
     },status:{
         type:String,

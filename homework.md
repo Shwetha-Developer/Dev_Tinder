@@ -121,4 +121,6 @@
 
 Episode-13
 - write code with proper validations for POST /request/review/:status/:requestId
-- Thougth process
+- Thougth process -POST vs GET
+- Read about ref and populate
+- Create GET /user/requests/received with all checks
