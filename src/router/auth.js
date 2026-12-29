@@ -34,7 +34,7 @@ authRouter.post("/login", async (req, res) => {
     if(isPasswordValid){
       const token=user.getJwt();
       res.cookie("token", token,{expires: new Date(Date.now() + 24 * 60 * 60 * 1000)});
-      res.send("Login successful");
+      res.send(user);
     }else{
       return res.status(401).send("Invalid password");
     }

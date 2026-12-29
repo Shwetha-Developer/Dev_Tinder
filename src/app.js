@@ -3,10 +3,12 @@ const bcrypt = require('bcrypt');
 const app = express();
 const { User } = require("./models/user");
 const { connectDB } = require("./config/database");
+const cors = require("cors");
 
 const cookieParser = require("cookie-parser");
 const jwt = require("jsonwebtoken");
 
+app.use(cors());
 app.use(express.json());
 app.use(cookieParser());
 //create api
